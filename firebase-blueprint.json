@@ -1,0 +1,360 @@
+{
+  "entities": {
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Trusted administrator grant record keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "grantedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedBy", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private customer profile, business GSTIN, and saved shipping addresses.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "companyName": { "type": "string", "maxLength": 140 },
+        "gstin": { "type": "string", "maxLength": 20 },
+        "addresses": { "type": "array", "description": "Up to 10 saved shipping addresses." },
+        "role": { "type": "string", "enum": ["customer", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Storefront furniture category metadata across 17 departments.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "maxLength": 128, "pattern": "^[a-z0-9\\-]+$" },
+        "name": { "type": "string", "maxLength": 120 },
+        "shortLabel": { "type": "string", "maxLength": 60 },
+        "parentGroup": { "type": "string", "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 500 },
+        "bannerImage": { "type": "string", "maxLength": 400 },
+        "subItems": { "type": "array", "description": "Bounded sub-category labels (max 10)." },
+        "displayOrder": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "slug", "name", "shortLabel", "description", "active", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Office furniture SKU with pricing, specs, finishes, and stock.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sku": { "type": "string", "maxLength": 60 },
+        "name": { "type": "string", "maxLength": 180 },
+        "categoryId": { "type": "string", "maxLength": 128 },
+        "categoryLabel": { "type": "string", "maxLength": 120 },
+        "subCategory": { "type": "string", "maxLength": 120 },
+        "brand": { "type": "string", "maxLength": 80 },
+        "price": { "type": "number" },
+        "originalPrice": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 30 },
+        "moq": { "type": "number" },
+        "stock": { "type": "number" },
+        "inStock": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "isNewArrival": { "type": "boolean" },
+        "isBestSeller": { "type": "boolean" },
+        "image": { "type": "string", "maxLength": 400 },
+        "galleryImages": { "type": "array", "description": "Up to 8 image URLs." },
+        "summary": { "type": "string", "maxLength": 1200 },
+        "highlights": { "type": "array", "description": "Up to 8 bullet highlights." },
+        "finishes": { "type": "array", "description": "Up to 8 finish options." },
+        "specs": { "type": "object", "description": "Technical product specifications." },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "tag": { "type": "string", "maxLength": 60 },
+        "deleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "sku", "name", "categoryId", "categoryLabel", "price", "unit", "moq", "stock", "inStock", "image", "summary", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer purchase or confirmed corporate order with GST breakdown.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderNumber": { "type": "string", "maxLength": 40 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "companyName": { "type": "string", "maxLength": 140 },
+        "gstin": { "type": "string", "maxLength": 20 },
+        "shippingAddress": { "type": "object", "description": "Delivery street, city, state, PIN code." },
+        "items": { "type": "array", "description": "Up to 40 ordered line items." },
+        "couponCode": { "type": "string", "maxLength": 40 },
+        "subtotal": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "shippingFee": { "type": "number" },
+        "gstAmount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["UPI", "Card", "NetBanking", "COD", "RazorpayTest"] },
+        "paymentStatus": { "type": "string", "enum": ["Pending", "Paid", "TestPaid", "Failed", "Refunded"] },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "Processing", "Shipped", "Out for Delivery", "Delivered", "CancelRequested", "Cancelled", "Refunded"] },
+        "trackingNote": { "type": "string", "maxLength": 300 },
+        "trackingNumber": { "type": "string", "maxLength": 80 },
+        "cancelReason": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderNumber", "userId", "customerName", "email", "phone", "shippingAddress", "items", "subtotal", "totalAmount", "paymentMethod", "paymentStatus", "status", "createdAt", "updatedAt"]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Payment gateway transaction audit record linked to an order.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "gateway": { "type": "string", "enum": ["Razorpay", "RazorpayTestMode", "COD"] },
+        "gatewayOrderId": { "type": "string", "maxLength": 120 },
+        "gatewayPaymentId": { "type": "string", "maxLength": 120 },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["INR"] },
+        "status": { "type": "string", "enum": ["Pending", "Paid", "TestPaid", "Failed", "Refunded"] },
+        "method": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderId", "userId", "gateway", "amount", "currency", "status", "createdAt", "updatedAt"]
+    },
+    "UserCart": {
+      "title": "UserCart",
+      "description": "Authenticated user persisted shopping cart.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "items": { "type": "array", "description": "Up to 30 cart items." },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "items", "updatedAt"]
+    },
+    "UserWishlist": {
+      "title": "UserWishlist",
+      "description": "Authenticated user saved product IDs.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productIds": { "type": "array", "description": "Up to 50 saved product IDs." },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productIds", "updatedAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Promotional discount code configurable in Admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "maxLength": 32 },
+        "description": { "type": "string", "maxLength": 200 },
+        "discountType": { "type": "string", "enum": ["percent", "flat"] },
+        "discountValue": { "type": "number" },
+        "minOrderAmount": { "type": "number" },
+        "maxDiscount": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "code", "description", "discountType", "discountValue", "minOrderAmount", "active", "createdAt", "updatedAt"]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Bulk corporate RFQ or contact message submitted by customer.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "type": { "type": "string", "enum": ["bulk-quote", "contact", "quick-callback"] },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "companyName": { "type": "string", "maxLength": 140 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 160 },
+        "city": { "type": "string", "maxLength": 80 },
+        "gstin": { "type": "string", "maxLength": 20 },
+        "estimatedQty": { "type": "number" },
+        "budgetRange": { "type": "string", "maxLength": 60 },
+        "notes": { "type": "string", "maxLength": 1200 },
+        "items": { "type": "array", "description": "Up to 30 requested furniture lines." },
+        "totalEstimated": { "type": "number" },
+        "status": { "type": "string", "enum": ["Received", "Quote Dispatched", "In Discussion", "Closed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "type", "customerName", "phone", "notes", "status", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified customer review for a furniture item or showroom testimonial.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 180 },
+        "author": { "type": "string", "maxLength": 100 },
+        "location": { "type": "string", "maxLength": 100 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 1000 },
+        "verifiedBuyer": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "date": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "productId", "productName", "author", "rating", "comment", "verifiedBuyer", "createdAt", "updatedAt"]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Admin-managed hero slide or promotional offer banner.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "placement": { "type": "string", "enum": ["hero", "offer"] },
+        "kicker": { "type": "string", "maxLength": 120 },
+        "headline": { "type": "string", "maxLength": 180 },
+        "subcopy": { "type": "string", "maxLength": 400 },
+        "ctaLabel": { "type": "string", "maxLength": 60 },
+        "categoryId": { "type": "string", "maxLength": 128 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "image": { "type": "string", "maxLength": 400 },
+        "badgeText": { "type": "string", "maxLength": 60 },
+        "displayOrder": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "placement", "headline", "subcopy", "ctaLabel", "image", "active", "createdAt", "updatedAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Global storefront configuration including announcement bar, tax, shipping, COD, and contact info.",
+      "type": "object",
+      "properties": {
+        "companyName": { "type": "string", "maxLength": 120 },
+        "tagline": { "type": "string", "maxLength": 200 },
+        "announcementEnabled": { "type": "boolean" },
+        "announcementText": { "type": "string", "maxLength": 240 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "whatsappNumber": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 160 },
+        "addressLine1": { "type": "string", "maxLength": 160 },
+        "addressLine2": { "type": "string", "maxLength": 160 },
+        "cityPostal": { "type": "string", "maxLength": 120 },
+        "gstin": { "type": "string", "maxLength": 30 },
+        "gstRatePercent": { "type": "number" },
+        "freeShippingThreshold": { "type": "number" },
+        "flatShippingFee": { "type": "number" },
+        "codEnabled": { "type": "boolean" },
+        "heroTitle": { "type": "string", "maxLength": 180 },
+        "heroSubtitle": { "type": "string", "maxLength": 240 },
+        "whyChooseIntro": { "type": "string", "maxLength": 500 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["companyName", "announcementEnabled", "announcementText", "phone", "email", "gstRatePercent", "freeShippingThreshold", "flatShippingFee", "codEnabled", "updatedAt"]
+    },
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "Email newsletter subscription owned by signed-in user or created by subscriber.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 160 },
+        "source": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "email", "source", "createdAt"]
+    },
+    "ConnectionHealth": {
+      "title": "ConnectionHealth",
+      "description": "Read-only health check document for Firestore startup validation.",
+      "type": "object",
+      "properties": {
+        "ok": { "type": "boolean" }
+      }
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Admin role grants keyed by user UID."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profile documents restricted to owner or admin."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "17 office furniture categories managed by admin and publicly readable."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Furniture catalog items managed by admin and publicly readable."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders readable by order owner or admin."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "Payment records readable by payer or admin."
+    },
+    "/cart/{userId}": {
+      "schema": { "$ref": "#/entities/UserCart" },
+      "description": "Per-user persisted cart keyed by UID."
+    },
+    "/wishlist/{userId}": {
+      "schema": { "$ref": "#/entities/UserWishlist" },
+      "description": "Per-user saved wishlist keyed by UID."
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Promotional discount codes."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/Enquiry" },
+      "description": "Bulk quote and contact enquiries."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Verified product and store reviews."
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "#/entities/Banner" },
+      "description": "Admin-managed hero and promotional banners."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Storefront configuration documents."
+    },
+    "/newsletter/{subscriberId}": {
+      "schema": { "$ref": "#/entities/NewsletterSubscriber" },
+      "description": "Newsletter subscription records."
+    },
+    "/test/{docId}": {
+      "schema": { "$ref": "#/entities/ConnectionHealth" },
+      "description": "Startup connection probe path."
+    }
+  }
+}

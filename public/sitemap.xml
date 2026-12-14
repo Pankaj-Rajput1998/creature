@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>/</loc><priority>1.0</priority></url>
+  <url><loc>/shop</loc><priority>0.95</priority></url>
+  <url><loc>/collections</loc><priority>0.9</priority></url>
+  <url><loc>/corporate-solutions</loc><priority>0.9</priority></url>
+  <url><loc>/bulk-orders</loc><priority>0.9</priority></url>
+  <url><loc>/dealer-enquiry</loc><priority>0.85</priority></url>
+  <url><loc>/category/file-cabinets</loc><priority>0.85</priority></url>
+  <url><loc>/category/staff-lockers</loc><priority>0.85</priority></url>
+  <url><loc>/category/storage-lockers</loc><priority>0.85</priority></url>
+  <url><loc>/category/storage-racks</loc><priority>0.85</priority></url>
+  <url><loc>/category/office-almirah</loc><priority>0.85</priority></url>
+  <url><loc>/category/office-chairs</loc><priority>0.85</priority></url>
+  <url><loc>/category/office-tables</loc><priority>0.85</priority></url>
+  <url><loc>/category/modular-workstations</loc><priority>0.85</priority></url>
+  <url><loc>/category/laboratory-furniture</loc><priority>0.85</priority></url>
+  <url><loc>/category/hospital-furniture</loc><priority>0.85</priority></url>
+  <url><loc>/category/mobile-compactors</loc><priority>0.85</priority></url>
+  <url><loc>/category/industrial-storage-solutions</loc><priority>0.85</priority></url>
+  <url><loc>/about</loc><priority>0.8</priority></url>
+  <url><loc>/contact</loc><priority>0.8</priority></url>
+  <url><loc>/faq</loc><priority>0.75</priority></url>
+</urlset>
